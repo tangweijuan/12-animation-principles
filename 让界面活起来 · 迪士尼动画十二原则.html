@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>让界面活起来 · 迪士尼动画十二原则</title>
+  <style>
+    /* 极简黑白 · 纯粹克制 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffffff;
+      color: #111111;
+      font-family: system-ui, -apple-system, 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      font-weight: 350;
+      padding: 2rem 1.5rem;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* 版式 —— 黑白灰层次 */
+    h1 {
+      font-size: clamp(2.2rem, 8vw, 3.8rem);
+      font-weight: 450;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      border-bottom: 2px solid #000;
+      padding-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      font-weight: 350;
+      color: #2c2c2c;
+      margin: 1.2rem 0 2rem 0;
+      max-width: 780px;
+      border-left: 3px solid #000;
+      padding-left: 1.5rem;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin: 3.5rem 0 2.5rem;
+    }
+
+    /* 卡片 —— 极简黑白，没有多余色彩 */
+    .card {
+      background: #fff;
+      border: 1px solid #1a1a1a;
+      padding: 1.6rem 1.5rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s;
+      box-shadow: 4px 4px 0 #e0e0e0;
+    }
+
+    .card:hover {
+      border-color: #000;
+      box-shadow: 6px 6px 0 #c0c0c0;
+    }
+
+    .card-header {
+      margin-bottom: 1rem;
+    }
+
+    .principle-name {
+      font-size: 1.7rem;
+      font-weight: 450;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+
+    .principle-name::before {
+      content: "◆ ";
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #333;
+    }
+
+    .eng-hint {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #4a4a4a;
+      margin-top: -0.2rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px dotted #aaa;
+      padding-bottom: 0.5rem;
+    }
+
+    .desc {
+      font-size: 0.95rem;
+      color: #1e1e1e;
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid #d4d4d4;
+      padding-top: 1rem;
+    }
+
+    .application {
+      font-size: 0.85rem;
+    }
+
+    .application strong {
+      font-weight: 550;
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #2b2b2b;
+      margin-bottom: 0.2rem;
+    }
+
+    .value {
+      font-size: 0.9rem;
+      font-style: normal;
+      background: #f5f5f5;
+      padding: 0.4rem 0.6rem;
+      border-left: 4px solid #000;
+      margin-top: 0.3rem;
+    }
+
+    .value strong {
+      font-weight: 550;
+      margin-right: 0.3rem;
+    }
+
+    /* 速查表——另一种极简呈现，但干净 */
+    .quickref-section {
+      margin-top: 4rem;
+      border-top: 2px solid #000;
+      padding-top: 2.5rem;
+    }
+
+    .quickref-title {
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .table-minimal {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .table-minimal th {
+      text-align: left;
+      padding: 0.8rem 0.5rem 0.4rem 0;
+      font-weight: 550;
+      border-bottom: 2px solid #000;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.75rem;
+      color: #1f1f1f;
+    }
+
+    .table-minimal td {
+      padding: 0.7rem 0.5rem 0.7rem 0;
+      border-bottom: 1px solid #ccc;
+      vertical-align: top;
+    }
+
+    .table-minimal tr:last-child td {
+      border-bottom: none;
+    }
+
+    .principle-cell {
+      font-weight: 500;
+    }
+
+    /* 底部 */
+    .footer-note {
+      margin-top: 3.5rem;
+      font-size: 0.9rem;
+      color: #3a3a3a;
+      border-top: 1px solid #aaa;
+      padding-top: 2rem;
+      text-align: left;
+      font-style: normal;
+    }
+
+    .dot-divider {
+      margin: 0 6px;
+      color: #888;
+    }
+
+    /* 响应微调 */
+    @media (max-width: 600px) {
+      body {
+        padding: 1.2rem 1rem;
+      }
+      .card {
+        padding: 1.2rem;
+        box-shadow: 3px 3px 0 #e0e0e0;
+      }
+      .principle-name {
+        font-size: 1.5rem;
+      }
+      .subtitle {
+        font-size: 1rem;
+      }
+    }
+
+    /* 保留黑白印刷感 */
+    a, button {
+      color: #000;
+    }
+
+    .small-caps {
+      font-feature-settings: "smcp";
+      letter-spacing: 0.03em;
+    }
+
+    /* 极简点缀 —— 仅黑白 */
+    .badge {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      margin-right: 6px;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  
+  <!-- 标题区 · 极简有力 -->
+  <h1>让界面活起来 · 迪士尼动画十二原则</h1>
+  <div class="subtitle">
+    <span style="font-weight: 500;">让动效为体验叙事 · 迪士尼动画原则 UI/UX 诠释</span><br>
+    迪士尼动画原则捕捉了人类感知的底层规律。每一次点击与滑动都是微小的故事。<br>
+    挤压与拉伸是血肉，预备是引子，演出是灯光，时间是节奏，吸引力则是主题曲。<br>
+  </div>
+
+  <!-- 十二原则卡片网格 —— 核心展示 -->
+  <div class="principles-grid">
+    
+    <!-- 1. 挤压与拉伸 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">挤压与拉伸</div>
+        <div class="eng-hint">Squash & Stretch</div>
+      </div>
+      <div class="desc">受力时形状变形——压扁或拉长，但体积不变。赋予界面元素质量与弹性，让虚拟按钮仿佛真正被按下。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 按钮按压变形 · 滚动边界回弹 · 呼吸式加载</div>
+        <div class="value"><strong>核心价值</strong> 赋予重量与弹性，增强触感真实度</div>
+      </div>
+    </div>
+    
+    <!-- 2. 预备动作 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">预备动作</div>
+        <div class="eng-hint">Anticipation</div>
+      </div>
+      <div class="desc">在主要动作前给出预告，建立预期。悬停、微放大、淡出，让用户提前感知即将发生的变化。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 悬停状态预示 · 转场前淡出 · 按钮微弹跳</div>
+        <div class="value"><strong>核心价值</strong> 建立操作预期，降低突兀感</div>
+      </div>
+    </div>
+    
+    <!-- 3. 演出布局 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">演出布局</div>
+        <div class="eng-hint">Staging</div>
+      </div>
+      <div class="desc">引导视线聚焦核心。通过有序的出场、层级转场，让用户自然地跟随信息流动，不迷失。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 焦点元素优先出场 · 层级转场 · 有序淡入</div>
+        <div class="value"><strong>核心价值</strong> 引导视觉动线，突出信息主次</div>
+      </div>
+    </div>
+    
+    <!-- 4. 关键动作法 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">关键动作法</div>
+        <div class="eng-hint">Straight Ahead & Pose to Pose</div>
+      </div>
+      <div class="desc">设定起始、结束与关键转折，中间过渡由补间完成。保证动效一致性与开发效率。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 组件状态切换 · 补间动画 · 关键帧驱动</div>
+        <div class="value"><strong>核心价值</strong> 保证动效一致性与开发效率</div>
+      </div>
+    </div>
+    
+    <!-- 5. 渐快与渐慢 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">渐快与渐慢</div>
+        <div class="eng-hint">Slow In & Slow Out</div>
+      </div>
+      <div class="desc">运动并非匀速。缓动曲线让弹窗轻盈滑入，滚动自然停止，模拟真实物理世界。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 页面滚动 · 弹窗出现/消失 · 自定义贝塞尔</div>
+        <div class="value"><strong>核心价值</strong> 模拟物理运动，过渡自然柔和</div>
+      </div>
+    </div>
+    
+    <!-- 6. 跟随与重叠动作 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">跟随/重叠动作</div>
+        <div class="eng-hint">Follow Through & Overlap</div>
+      </div>
+      <div class="desc">不同部分以不同速率运动。拖拽时周围元素像被推开，松手后惯性微摆，质感真实。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 拖拽排序反馈 · 列表弹性滚动 · 阴影延迟</div>
+        <div class="value"><strong>核心价值</strong> 增强交互真实感与质感</div>
+      </div>
+    </div>
+    
+    <!-- 7. 附属动作 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">附属动作</div>
+        <div class="eng-hint">Secondary Action</div>
+      </div>
+      <div class="desc">辅助性动画烘托主要动作。成功对勾旁的小星星、下拉时的呼吸缩放，细节提升愉悦感。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 成功提示微动效 · 图标辅助动画 · 加载氛围</div>
+        <div class="value"><strong>核心价值</strong> 丰富细节，提升愉悦感</div>
+      </div>
+    </div>
+    
+    <!-- 8. 弧形运动轨迹 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">弧形运动轨迹</div>
+        <div class="eng-hint">Arcs</div>
+      </div>
+      <div class="desc">自然的运动路径多为弧线。窗口最小化、卡片飞入若沿弧线，立刻打破僵硬机械感。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 窗口最小化 · 卡片飞入路径 · 图标抛物线</div>
+        <div class="value"><strong>核心价值</strong> 增添灵动性，避免机械感</div>
+      </div>
+    </div>
+    
+    <!-- 9. 时间控制 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">时间控制</div>
+        <div class="eng-hint">Timing</div>
+      </div>
+      <div class="desc">节奏决定体验。200–500ms的动效，配合交错延迟，能平衡等待心理，优化响应感知。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 加载进度反馈 · 分步入场编排 · 错峰动画</div>
+        <div class="value"><strong>核心价值</strong> 平衡等待心理，优化响应感知</div>
+      </div>
+    </div>
+    
+    <!-- 10. 夸张 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">夸张</div>
+        <div class="eng-hint">Exaggeration</div>
+      </div>
+      <div class="desc">适度放大特征。错误提示摇头晃动、成就彩纸，强化反馈力度与趣味，但不浮夸。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 错误状态摇动 · 成就庆祝特效 · 品牌弹跳</div>
+        <div class="value"><strong>核心价值</strong> 强化反馈力度，增加互动趣味</div>
+      </div>
+    </div>
+    
+    <!-- 11. 纯熟的手绘技巧 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">纯熟的手绘技巧</div>
+        <div class="eng-hint">Solid Drawing</div>
+      </div>
+      <div class="desc">卓越的视觉基本功是动效前提。统一规范、细腻阴影、精致状态，每一帧都耐看。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 统一视觉规范 · 细腻阴影质感 · 组件状态精致</div>
+        <div class="value"><strong>核心价值</strong> 奠定高品质的视觉基础</div>
+      </div>
+    </div>
+    
+    <!-- 12. 吸引力 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="principle-name">吸引力</div>
+        <div class="eng-hint">Appeal</div>
+      </div>
+      <div class="desc">通过动效传递品牌人格。空状态慵懒呼吸、徽章动画，建立情感连接与归属感。</div>
+      <div class="meta-row">
+        <div class="application"><strong>典型应用</strong> 品牌情感动画 · 拟人化微交互 · 空状态插画</div>
+        <div class="value"><strong>核心价值</strong> 塑造品牌人格，建立情感共鸣</div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="footer-note">
+    <span style="opacity: 0.7;">12 条原则来自迪士尼动画师 Olline Johnston 和 Frank Thomas 在 1981 年的著作《生命的幻想：迪士尼动画 (The Illusion of Life: Disney Animation)》</span>
+    <div style="margin-top: 1.2rem; font-size: 0.8rem; border-top: 1px solid #ccc; padding-top: 1rem; display: flex; gap: 12px; flex-wrap: wrap;">
+      <span>◆ 迪士尼动画原则 UI/UX 诠释</span>
+    </div>
+  </div>
+</div>
+
+<!-- 极简设计，无多余色彩，只有黑白与克制灰阶 -->
+</body>
+</html>
